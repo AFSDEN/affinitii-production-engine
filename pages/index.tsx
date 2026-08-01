@@ -30,7 +30,7 @@ export default function AffinitiiPlatform() {
     },
     {
       id: 3,
-      section: "Layer 3: Behavioral Alignment & Incident Command",
+      section: "Layer 4: Behavioral Alignment & Incident Command",
       text: "A production deployment introduces an undetected high-severity regression, dropping live transaction success rates by 15%. The leadership team demands immediate explanations while engineers patch the code. How do you manage the incident?",
       options: [
         { text: "Initiate immediate rollback scripts to the last known stable state, prioritizing customer uptime over debugging live.", score: 250 },
@@ -71,6 +71,7 @@ export default function AffinitiiPlatform() {
     return { name: "Tier-3 Professional", color: "text-blue-400", desc: "Verified foundational operational core." };
   };
 
+  // Logic line moved up safely away from the HTML blocks
   const activeTier = getScoreTier(finalScore);
 
   return (
@@ -131,7 +132,3 @@ export default function AffinitiiPlatform() {
               </div>
             ) : (
               <div className="text-center py-8 space-y-8 max-w-md mx-auto">
-                <div className="w-16 h-16 bg-teal-950/60 border border-teal-500/30 rounded-full flex items-center justify-center mx-auto shadow-lg shadow-teal-500/20">
-                  <Award className="w-8 h-8 text-teal-400" />
-                </div>
-                
