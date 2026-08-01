@@ -1,21 +1,58 @@
 import React, { useState } from 'react';
-import { Shield, Award, CheckCircle, BarChart, ArrowRight, Activity } from 'lucide-react';
+import { Shield, Award, CheckCircle, BarChart, ArrowRight, Activity, Clock, HelpCircle, UserCheck } from 'lucide-react';
 
 export default function AffinitiiPlatform() {
   const [activeTab, setActiveTab] = useState('home');
   const [currentStep, setCurrentStep] = useState(0);
-  const [answers, setAnswers] = useState<Record<number, string>>({});
+  const [answers, setAnswers] = useState<Record<number, { text: string; score: number }>>({});
   const [scoreGenerated, setScoreGenerated] = useState(false);
 
+  // Fully comprehensive 4-Layer Assessment structural database array
   const assessmentQuestions = [
-    { id: 1, section: "Layer 1: Cognitive Aptitude", text: "Select the logical continuation: 2, 4, 8, 16, ..." },
-    { id: 2, section: "Layer 2: Domain Capability", text: "Which protocol layer manages end-to-end communication sessions?" },
-    { id: 3, section: "Layer 3: Behavioral Alignment", text: "How do you systematically triage mission-critical database latency spikes?" },
-    { id: 4, section: "Layer 4: AI Integrity Audit", text: "Confirm compliance statements regarding verified credentialing workflows." }
+    {
+      id: 1,
+      section: "Layer 1: Cognitive Aptitude & Logical Architecture",
+      text: "A distributed system architecture experiences non-linear traffic peaks. Network topology A processes load at O(log n) efficiency, while topology B runs at O(n). If input nodes scale by a factor of 1000, which architectural decision safeguards stability?",
+      options: [
+        { text: "Deploy Topology A: Logarithmic scaling dampens exponential traffic overhead.", score: 240 },
+        { text: "Deploy Topology B: Linear execution ensures deterministic response times.", score: 110 },
+        { text: "Implement an asynchronous message broker to flatten spikes entirely regardless of topology.", score: 180 }
+      ]
+    },
+    {
+      id: 2,
+      section: "Layer 2: Core Domain Capability (Full-Stack Data Engineering)",
+      text: "Your production environment is experiencing critical database lock escalation during concurrent write transactions, causing high request latency. What is the most effective architectural intervention?",
+      options: [
+        { text: "Implement read-replicas and separate write traffic to optimize row concurrency.", score: 250 },
+        { text: "Increase server vertical hardware specs (RAM/vCPU) to process the locks faster.", score: 90 },
+        { text: "Introduce Optimistic Concurrency Control (OCC) using structural record versioning columns.", score: 230 }
+      ]
+    },
+    {
+      id: 3,
+      section: "Layer 3: Behavioral Alignment & Incident Command",
+      text: "A production deployment introduces an undetected high-severity regression, dropping live transaction success rates by 15%. The leadership team demands immediate explanations while engineers patch the code. How do you manage the incident?",
+      options: [
+        { text: "Initiate immediate rollback scripts to the last known stable state, prioritizing customer uptime over debugging live.", score: 250 },
+        { text: "Keep the current deployment live while writing a hotfix patch to avoid missing database state migrations.", score: 140 },
+        { text: "Assign senior staff to handle executive updates, leaving the core engineering pod completely isolated to triage.", score: 210 }
+      ]
+    },
+    {
+      id: 4,
+      section: "Layer 4: AI Integrity & Algorithmic Fraud Audit",
+      text: "An internal compliance sweep identifies minor variations in automated evaluation times, indicating a candidate might be utilizing an external script or generative assistant to pass assessment fields. Choose the corrective action:",
+      options: [
+        { text: "Flag the account node instantly for manual technical audit review and introduce random-interval layout mutations.", score: 250 },
+        { text: "Disqualify the profile node automatically based on systemic deviations from the median completion baseline.", score: 160 },
+        { text: "Ignore the telemetry variance if the underlying output payload satisfies accuracy parameters.", score: 70 }
+      ]
+    }
   ];
 
-  const handleOptionSelect = (option: string) => {
-    setAnswers({ ...answers, [currentStep]: option });
+  const handleOptionSelect = (optionText: string, optionScore: number) => {
+    setAnswers({ ...answers, [currentStep]: { text: optionText, score: optionScore } });
     if (currentStep < assessmentQuestions.length - 1) {
       setCurrentStep(currentStep + 1);
     } else {
@@ -23,94 +60,79 @@ export default function AffinitiiPlatform() {
     }
   };
 
+  // Compute the exact cumulative EWS score dynamically
+  const calculateTotalEWS = () => {
+    return Object.values(answers).reduce((acc, curr) => acc + curr.score, 0);
+  };
+
+  const finalScore = calculateTotalEWS();
+  
+  // Assign professional tier parameters based on numeric score threshold bounds
+  const getScoreTier = (score: number) => {
+    if (score >= 850) return { name: "Tier-1 Elite", color: "text-emerald-400", desc: "Top 2% of industry talent network." };
+    if (score >= 650) return { name: "Tier-2 Advanced", color: "text-teal-400", desc: "Highly capable engineering standard." };
+    return { name: "Tier-3 Professional", color: "text-blue-400", desc: "Verified foundational operational core." };
+  };
+
+  const activeTier = getScoreTier(finalScore);
+
   return (
     <div className="min-h-screen bg-slate-950 text-white font-sans selection:bg-teal-500 selection:text-slate-950">
-      {/* Dynamic Global Top Bar */}
+      {/* Global Navigation Header Bar */}
       <nav className="border-b border-slate-800 bg-slate-900/50 backdrop-blur sticky top-0 z-50 px-6 py-4 flex justify-between items-center">
         <div className="flex items-center gap-2 cursor-pointer" onClick={() => setActiveTab('home')}>
           <Shield className="w-6 h-6 text-teal-400" />
           <span className="text-xl font-bold tracking-tight bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">AFFINITII</span>
         </div>
         <div className="flex items-center gap-6 text-sm font-medium text-slate-400">
-          <button onClick={() => { setActiveTab('home'); setScoreGenerated(false); setCurrentStep(0); }} className={`hover:text-white transition ${activeTab === 'home' ? 'text-teal-400' : ''}`}>Home View</button>
-          <button onClick={() => setActiveTab('assessment')} className={`hover:text-white transition ${activeTab === 'assessment' ? 'text-teal-400' : ''}`}>4-Layer Assessment</button>
-          <button onClick={() => setActiveTab('dashboard')} className={`hover:text-white transition ${activeTab === 'dashboard' ? 'text-teal-400' : ''}`}>EWS Dashboard</button>
+          <button onClick={() => { setActiveTab('home'); setScoreGenerated(false); setCurrentStep(0); setAnswers({}); }} className={`hover:text-white transition ${activeTab === 'home' ? 'text-teal-400 font-semibold' : ''}`}>Home View</button>
+          <button onClick={() => setActiveTab('assessment')} className={`hover:text-white transition ${activeTab === 'assessment' ? 'text-teal-400 font-semibold' : ''}`}>4-Layer Assessment</button>
+          <button onClick={() => setActiveTab('dashboard')} className={`hover:text-white transition ${activeTab === 'dashboard' ? 'text-teal-400 font-semibold' : ''}`}>EWS Dashboard</button>
         </div>
       </nav>
 
-      {/* Main Tab Render Logic */}
+      {/* Primary Application Container */}
       <main className="max-w-6xl mx-auto px-6 py-12">
         {activeTab === 'home' && (
           <div className="space-y-16 text-center max-w-3xl mx-auto pt-12">
             <div className="space-y-6">
-              <span className="px-3 py-1 text-xs font-semibold text-teal-400 bg-teal-950/50 border border-teal-800/60 rounded-full tracking-wider uppercase">Bias-Free Professional Credentialing</span>
-              <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight leading-tight">Where Professional Ambition Meets Verified Truth.</h1>
-              <p className="text-slate-400 text-lg leading-relaxed">Strip away resume noise. Let actual capability speak for itself. The Employee Worthiness Score (EWS) is India's definitive, audited benchmark for merit-first hiring.</p>
+              <span className="px-4 py-1.5 text-xs font-semibold text-teal-400 bg-teal-950/40 border border-teal-800/60 rounded-full tracking-wider uppercase inline-flex items-center gap-1.5"><Activity className="w-3.5 h-3.5 animate-pulse" /> Bias-Free Professional Credentialing</span>
+              <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight leading-tight bg-gradient-to-b from-white to-slate-300 bg-clip-text text-transparent">Where Professional Ambition Meets Verified Truth.</h1>
+              <p className="text-slate-400 text-lg leading-relaxed">Strip away résumé noise. Let genuine technical capability speak for itself. The Employee Worthiness Score (EWS) provides an objective, AI-audited operational metric for merit-first hiring across India.</p>
             </div>
             <div className="flex justify-center gap-4">
-              <button onClick={() => setActiveTab('assessment')} className="px-6 py-3 bg-teal-500 hover:bg-teal-400 text-slate-950 font-semibold rounded-lg flex items-center gap-2 transition shadow-lg shadow-teal-500/20">Launch Assessment <ArrowRight className="w-4 h-4" /></button>
-              <button onClick={() => setActiveTab('dashboard')} className="px-6 py-3 bg-slate-900 border border-slate-800 hover:bg-slate-800 rounded-lg transition">View Sample Metrics</button>
+              <button onClick={() => setActiveTab('assessment')} className="px-6 py-3 bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold rounded-lg flex items-center gap-2 transition shadow-lg shadow-teal-500/20">Launch Interactive Assessment <ArrowRight className="w-4 h-4" /></button>
+              <button onClick={() => setActiveTab('dashboard')} className="px-6 py-3 bg-slate-900 border border-slate-800 hover:bg-slate-800 rounded-lg font-medium transition">View Platform Dashboard</button>
             </div>
           </div>
         )}
 
         {activeTab === 'assessment' && (
-          <div className="max-w-2xl mx-auto bg-slate-900/60 border border-slate-800 rounded-2xl p-8 backdrop-blur shadow-xl">
+          <div className="max-w-3xl mx-auto bg-slate-900/60 border border-slate-800 rounded-2xl p-8 backdrop-blur shadow-xl relative overflow-hidden">
             {!scoreGenerated ? (
               <div className="space-y-6">
                 <div className="flex justify-between items-center border-b border-slate-800 pb-4">
-                  <span className="text-xs font-bold uppercase tracking-widest text-teal-400">{assessmentQuestions[currentStep].section}</span>
-                  <span className="text-xs text-slate-500">Step {currentStep + 1} of {assessmentQuestions.length}</span>
+                  <div className="flex items-center gap-2 text-teal-400">
+                    <Clock className="w-4 h-4" />
+                    <span className="text-xs font-bold uppercase tracking-widest">{assessmentQuestions[currentStep].section}</span>
+                  </div>
+                  <span className="text-xs font-mono text-slate-500">Step {currentStep + 1} of {assessmentQuestions.length}</span>
                 </div>
-                <h2 className="text-xl font-semibold text-slate-100 py-2">{assessmentQuestions[currentStep].text}</h2>
-                <div className="grid gap-3 pt-2">
-                  {["Option Alpha / Conclusive Proof", "Option Beta / Systematic Process", "Option Gamma / Non-Linear Path"].map((opt, i) => (
-                    <button key={i} onClick={() => handleOptionSelect(opt)} className="w-full text-left px-5 py-4 bg-slate-950 hover:bg-slate-800 border border-slate-800/80 rounded-xl transition hover:border-slate-700 text-sm font-medium">{opt}</button>
+                
+                {/* Visual Progress Micro Bar */}
+                <div className="w-full bg-slate-950 h-1.5 rounded-full overflow-hidden border border-slate-800">
+                  <div className="bg-gradient-to-r from-teal-500 to-emerald-400 h-full transition-all duration-300" style={{ width: `${((currentStep + 1) / assessmentQuestions.length) * 100}%` }}></div>
+                </div>
+
+                <h2 className="text-xl font-medium text-slate-100 py-2 leading-relaxed">{assessmentQuestions[currentStep].text}</h2>
+                
+                <div className="grid gap-4 pt-2">
+                  {assessmentQuestions[currentStep].options.map((opt, i) => (
+                    <button key={i} onClick={() => handleOptionSelect(opt.text, opt.score)} className="w-full text-left px-5 py-4 bg-slate-950 hover:bg-slate-900 border border-slate-800/80 rounded-xl transition hover:border-slate-600 text-sm font-medium flex gap-3 group">
+                      <span className="w-5 h-5 rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center text-xs text-slate-500 font-mono group-hover:border-teal-400 group-hover:text-teal-400 transition-colors">{String.fromCharCode(65 + i)}</span>
+                      <span className="text-slate-300 group-hover:text-white transition-colors flex-1">{opt.text}</span>
+                    </button>
                   ))}
                 </div>
               </div>
             ) : (
-              <div className="text-center py-8 space-y-6">
-                <div className="w-16 h-16 bg-teal-950 border border-teal-500/30 rounded-full flex items-center justify-center mx-auto shadow-lg shadow-teal-500/10">
-                  <Award className="w-8 h-8 text-teal-400" />
-                </div>
-                <div className="space-y-2">
-                  <h2 className="text-2xl font-bold">Assessment Verification Active</h2>
-                  <p className="text-slate-400 text-sm">Your raw metadata layers are undergoing security audit computations.</p>
-                </div>
-                <div className="bg-slate-950 border border-slate-800 rounded-xl p-4 max-w-xs mx-auto">
-                  <span className="text-xs text-slate-500 uppercase font-bold tracking-wider">Estimated EWS</span>
-                  <div className="text-4xl font-black text-teal-400 mt-1">785 <span className="text-xs text-slate-400 font-normal">/ 990</span></div>
-                </div>
-                <button onClick={() => setActiveTab('dashboard')} className="px-5 py-2.5 bg-slate-800 hover:bg-slate-700 rounded-lg text-sm font-medium transition">Enter Personnel Dashboard</button>
-              </div>
-            )}
-          </div>
-        )}
-
-        {activeTab === 'dashboard' && (
-          <div className="space-y-8">
-            <div className="border-b border-slate-800 pb-4">
-              <h1 className="text-3xl font-extrabold tracking-tight">Employee Worthiness Score (EWS) Dashboard</h1>
-              <p className="text-slate-500 text-sm">Real-time analytical audit metrics for linked professional credentials.</p>
-            </div>
-            <div className="grid md:grid-cols-3 gap-6">
-              <div className="bg-slate-900/40 border border-slate-800 rounded-xl p-6 space-y-4">
-                <div className="flex justify-between items-start text-slate-400"><span className="text-sm font-medium">Verified Identity Node</span><CheckCircle className="w-4 h-4 text-emerald-400" /></div>
-                <div className="text-2xl font-bold">Validated</div>
-              </div>
-              <div className="bg-slate-900/40 border border-slate-800 rounded-xl p-6 space-y-4">
-                <div className="flex justify-between items-start text-slate-400"><span className="text-sm font-medium">Global Ranking Tier</span><BarChart className="w-4 h-4 text-teal-400" /></div>
-                <div className="text-2xl font-bold">Tier-1 Elite</div>
-              </div>
-              <div className="bg-slate-900/40 border border-slate-800 rounded-xl p-6 space-y-4">
-                <div className="flex justify-between items-start text-slate-400"><span className="text-sm font-medium">Integrity Risk Factor</span><Activity className="w-4 h-4 text-teal-400" /></div>
-                <div className="text-2xl font-bold">0.02% Deviation</div>
-              </div>
-            </div>
-          </div>
-        )}
-      </main>
-    </div>
-  );
-}
