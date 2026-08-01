@@ -7,7 +7,6 @@ export default function AffinitiiPlatform() {
   const [answers, setAnswers] = useState<Record<number, { text: string; score: number }>>({});
   const [scoreGenerated, setScoreGenerated] = useState(false);
 
-  // Fully comprehensive 4-Layer Assessment structural database array
   const assessmentQuestions = [
     {
       id: 1,
@@ -60,14 +59,12 @@ export default function AffinitiiPlatform() {
     }
   };
 
-  // Compute the exact cumulative EWS score dynamically
   const calculateTotalEWS = () => {
     return Object.values(answers).reduce((acc, curr) => acc + curr.score, 0);
   };
 
   const finalScore = calculateTotalEWS();
   
-  // Assign professional tier parameters based on numeric score threshold bounds
   const getScoreTier = (score: number) => {
     if (score >= 850) return { name: "Tier-1 Elite", color: "text-emerald-400", desc: "Top 2% of industry talent network." };
     if (score >= 650) return { name: "Tier-2 Advanced", color: "text-teal-400", desc: "Highly capable engineering standard." };
@@ -78,7 +75,6 @@ export default function AffinitiiPlatform() {
 
   return (
     <div className="min-h-screen bg-slate-950 text-white font-sans selection:bg-teal-500 selection:text-slate-950">
-      {/* Global Navigation Header Bar */}
       <nav className="border-b border-slate-800 bg-slate-900/50 backdrop-blur sticky top-0 z-50 px-6 py-4 flex justify-between items-center">
         <div className="flex items-center gap-2 cursor-pointer" onClick={() => setActiveTab('home')}>
           <Shield className="w-6 h-6 text-teal-400" />
@@ -91,7 +87,6 @@ export default function AffinitiiPlatform() {
         </div>
       </nav>
 
-      {/* Primary Application Container */}
       <main className="max-w-6xl mx-auto px-6 py-12">
         {activeTab === 'home' && (
           <div className="space-y-16 text-center max-w-3xl mx-auto pt-12">
@@ -119,7 +114,6 @@ export default function AffinitiiPlatform() {
                   <span className="text-xs font-mono text-slate-500">Step {currentStep + 1} of {assessmentQuestions.length}</span>
                 </div>
                 
-                {/* Visual Progress Micro Bar */}
                 <div className="w-full bg-slate-950 h-1.5 rounded-full overflow-hidden border border-slate-800">
                   <div className="bg-gradient-to-r from-teal-500 to-emerald-400 h-full transition-all duration-300" style={{ width: `${((currentStep + 1) / assessmentQuestions.length) * 100}%` }}></div>
                 </div>
@@ -136,3 +130,8 @@ export default function AffinitiiPlatform() {
                 </div>
               </div>
             ) : (
+              <div className="text-center py-8 space-y-8 max-w-md mx-auto">
+                <div className="w-16 h-16 bg-teal-950/60 border border-teal-500/30 rounded-full flex items-center justify-center mx-auto shadow-lg shadow-teal-500/20">
+                  <Award className="w-8 h-8 text-teal-400" />
+                </div>
+                
